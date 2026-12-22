@@ -1,0 +1,15 @@
+[Unit]
+Description=pfHealth offline PWA
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/caddy run --config "%h/.local/share/pfhealth/Caddyfile" --adapter caddyfile
+Environment="XDG_DATA_HOME=%h/.local/share/pfhealth/server-data"
+Environment="XDG_CONFIG_HOME=%h/.local/share/pfhealth/server-config"
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+UMask=0077
+
+[Install]
+WantedBy=default.target
